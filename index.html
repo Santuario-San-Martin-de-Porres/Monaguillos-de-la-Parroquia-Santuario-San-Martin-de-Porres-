@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conoce a los Monaguillos de la Parroquia Santuario San Martín de Porres: servicio al altar, formación cristiana, reuniones dominicales, calendario litúrgico e inscripción." />
+  <title>Monaguillos | Parroquia Santuario San Martín de Porres</title>
+  <meta name="theme-color" content="#17110c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#120c08; --text:#fffdf8; --muted:#eadfcd; --primary:#d7b86a; --secondary:#4a2f1a;
+      --success:#7ba05b; --violet:#7a5ab3; --white:#f4efe6; --red:#c85a4a; --border:rgba(215,184,106,.18);
+      --shadow:0 20px 60px rgba(0,0,0,.36); --radius:24px; --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--text); overflow-x:hidden; letter-spacing:.005em;
+      background:radial-gradient(circle at top, rgba(215,184,106,.18), transparent 28%), radial-gradient(circle at 18% 18%, rgba(74,47,26,.22), transparent 25%), linear-gradient(180deg,#1a110b 0%,var(--bg) 45%,#100b08 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    img,video{max-width:100%;display:block}
+    .container{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+    .skip{position:absolute;left:-9999px;top:auto}
+    .skip:focus{left:16px;top:16px;z-index:10000;background:#fff;color:#000;padding:10px 14px;border-radius:12px}
+    .topbar{position:fixed; inset:0 0 auto 0; z-index:1000; backdrop-filter:blur(16px); background:rgba(20,13,9,.62); border-bottom:1px solid rgba(215,184,106,.12); transition:.25s ease}
+    .topbar.scrolled{background:rgba(20,13,9,.9)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:78px}
+    .brand{display:flex; align-items:center; gap:14px; font-weight:800; letter-spacing:.2px}
+    .brand-mark,.logo-fallback{width:58px;height:58px;border-radius:18px;flex:none;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 26px rgba(0,0,0,.2)}
+    .brand-mark{object-fit:cover;background:linear-gradient(135deg, rgba(74,47,26,.35), rgba(215,184,106,.22))}
+    .logo-fallback{display:none;place-items:center;background:linear-gradient(135deg,#6f8f55,#d7b86a)}
+    .logo-fallback svg{width:34px;height:34px;fill:#fff}
+    .brand span{display:block;line-height:1.1}
+    .brand small{display:block;color:var(--muted);font-weight:600}
+    .menu{display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:flex-end}
+    .menu a{font-size:.95rem;color:var(--muted);padding:10px 12px;border-radius:999px;transition:.2s ease}
+    .menu a:hover{background:rgba(255,255,255,.08); color:#fff}
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 18px; border-radius:999px; border:1px solid transparent; font-weight:700; transition:.25s ease; cursor:pointer; user-select:none; box-shadow:0 10px 24px rgba(0,0,0,.18)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),#f2deb0); color:#2d1b10}
+    .btn-secondary{background:rgba(255,255,255,.06); color:#fff; border-color:rgba(215,184,106,.28)}
+    .btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e); color:#fff}
+    .btn-strong{box-shadow:0 18px 36px rgba(0,0,0,.26), 0 0 0 2px rgba(255,255,255,.06) inset}
+    .mobile-toggle{display:none}
+    .hero{position:relative; min-height:100svh; display:grid; align-items:center; padding:120px 0 70px; isolation:isolate}
+    .hero::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,4,3,.46), rgba(5,4,3,.78)), linear-gradient(135deg, rgba(74,47,26,.22), rgba(215,184,106,.12)); z-index:-3}
+    .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center}
+    .eyebrow,.theme-chip,.legend-item{display:inline-flex; align-items:center; gap:8px}
+    .eyebrow{margin-bottom:16px; padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(215,184,106,.16); color:#fff; font-weight:600; backdrop-filter:blur(12px)}
+    .eyebrow b{color:var(--primary)}
+    .theme-chip{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(215,184,106,.14); color:#fff; font-size:.88rem; font-weight:700; margin-bottom:16px}
+    .theme-dot{width:10px; height:10px; border-radius:999px; background:var(--primary)}
+    h1{font-size:clamp(2.7rem, 5.2vw, 5.35rem); line-height:.96; margin:0 0 18px; letter-spacing:-.03em; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; text-wrap:balance}
+    .lead{font-size:clamp(1rem, 1.6vw, 1.18rem); line-height:1.7; color:var(--muted); max-width:60ch; margin:0 0 28px}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px}
+    .stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; max-width:760px}
+    .stat{background:rgba(255,255,255,.08); backdrop-filter:blur(16px); border:1px solid rgba(215,184,106,.14); border-radius:20px; padding:16px; box-shadow:var(--shadow)}
+    .stat strong{display:block; font-size:1.8rem; margin-bottom:6px}
+    .stat span{color:var(--muted); font-size:.95rem}
+    .hero-card{background:rgba(20,13,9,.58); border:1px solid rgba(215,184,106,.16); border-radius:30px; padding:18px; box-shadow:var(--shadow); backdrop-filter:blur(18px)}
+    .hero-art{position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/5; background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.18), transparent 25%), radial-gradient(circle at 70% 70%, rgba(215,184,106,.24), transparent 30%), linear-gradient(180deg, rgba(74,47,26,.22), rgba(215,184,106,.14)); border:1px solid rgba(255,255,255,.1); display:grid; place-items:center; padding:22px}
+    .hero-art::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 0 45%, rgba(0,0,0,.25) 100%)}
+    .hero-art-inner{position:relative; width:100%; height:100%; border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center}
+    .hero-logo{width:132px;height:132px;border-radius:36px;background:linear-gradient(135deg, #6f8f55, #d7b86a); display:grid;place-items:center; box-shadow:0 18px 40px rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.18); overflow:hidden}
+    .hero-logo img{width:100%;height:100%;object-fit:cover}
+    .hero-art h3{margin:0;font-size:1.3rem}
+    .hero-art p{margin:0;color:#f4efe6;opacity:.92;line-height:1.7}
+    .chip{display:inline-flex; padding:8px 14px; border-radius:999px; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.12); color:#fff; font-weight:700}
+    .section{padding:78px 0}
+    .section-title{font-size:clamp(1.9rem, 3vw, 3rem); margin:0 0 14px; letter-spacing:-.02em; font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+    .section-sub{margin:0 0 30px; color:var(--muted); line-height:1.85; max-width:76ch; font-size:1.025rem}
+    .grid-3,.grid-2{display:grid; gap:18px}
+    .grid-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
+    .grid-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05)); border:1px solid rgba(215,184,106,.12); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 10px; font-size:1.12rem}
+    .card p,.card li{color:var(--muted); line-height:1.7}
+    .icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px; background:linear-gradient(135deg, rgba(74,47,26,.26), rgba(215,184,106,.22)); border:1px solid rgba(255,255,255,.1)}
+    .icon svg{width:26px;height:26px;fill:#fff}
+    .countdown{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:16px}
+    .time-box{background:rgba(255,255,255,.08); border:1px solid rgba(215,184,106,.12); border-radius:22px; text-align:center; padding:18px 10px}
+    .time-box strong{display:block; font-size:clamp(1.5rem, 4vw, 2.4rem); margin-bottom:4px}
+    .time-box span{color:var(--muted); font-size:.9rem}
+    .countdown-note{margin-top:14px; color:var(--muted); line-height:1.7}
+    .toolbar{display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:18px}
+    .month-nav{display:flex; gap:10px; align-items:center}
+    .month-nav button{border:none; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(215,184,106,.14); width:42px; height:42px; border-radius:14px; cursor:pointer}
+    .month-name{font-weight:800}
+    .legend{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px}
+    .legend-item{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(215,184,106,.12); color:#fff; font-size:.92rem}
+    .dot{width:12px;height:12px;border-radius:999px; display:inline-block}
+    .dot.green{background:var(--success)} .dot.violet{background:var(--violet)} .dot.white{background:var(--white)} .dot.red{background:var(--red)} .dot.gold{background:var(--primary)}
+    .calendar{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:10px}
+    .dow,.day{background:rgba(255,255,255,.06); border:1px solid rgba(215,184,106,.12); border-radius:16px; min-height:70px; padding:10px; overflow:hidden}
+    .dow{min-height:auto; text-align:center; font-weight:700; color:#f4eee1}
+    .day{transition:.2s ease}
+    .day:hover{transform:translateY(-2px); background:rgba(255,255,255,.09)}
+    .day.muted{opacity:.35}
+    .day.today{outline:2px solid rgba(215,184,106,.85)}
+    .day .num{font-weight:800; margin-bottom:8px}
+    .badge{display:block; margin-top:6px; padding:5px 8px; border-radius:999px; font-size:.74rem; font-weight:700; line-height:1.2}
+    .badge.meeting{background:rgba(215,184,106,.18); color:#fff7e3; border:1px solid rgba(215,184,106,.26)}
+    .badge.red{background:rgba(201,110,73,.18); border:1px solid rgba(201,110,73,.3); color:#fff4ef}
+    .badge.green{background:rgba(123,160,91,.18); border:1px solid rgba(123,160,91,.3); color:#eff9e9}
+    .badge.violet{background:rgba(122,90,179,.18); border:1px solid rgba(122,90,179,.3); color:#f5efff}
+    .badge.white{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.2); color:#fff}
+    .badge.gold{background:rgba(215,184,106,.18); border:1px solid rgba(215,184,106,.26); color:#fff7e3}
+    .gallery{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px}
+    .gallery-card{min-height:220px; border-radius:24px; border:1px solid rgba(215,184,106,.14); background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); box-shadow:var(--shadow); display:flex; align-items:flex-end; padding:22px; position:relative; overflow:hidden; cursor:pointer}
+    .gallery-card::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,12,8,.2), rgba(18,12,8,.72))}
+    .gallery-card > *{position:relative; z-index:1}
+    .gallery-card h3{margin:0 0 8px; font-size:1.2rem}
+    .gallery-card p{margin:0; color:var(--muted); max-width:34ch; line-height:1.6}
+    .map-wrap{overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+    .map-wrap iframe{width:100%; min-height:360px; border:0}
+    .footer{padding:34px 0 110px; color:var(--muted); border-top:1px solid rgba(255,255,255,.08); margin-top:32px}
+    .footer-grid{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:flex-start}
+    .footer-grid > div{max-width:100%; line-height:1.6}
+    .floating{position:fixed; right:18px; bottom:18px; z-index:1200; display:grid; gap:10px}
+    .float-btn{width:58px;height:58px;border-radius:18px; display:grid; place-items:center; border:none; cursor:pointer; box-shadow:0 18px 36px rgba(0,0,0,.3); color:#fff; transition:.2s ease}
+    .float-btn:hover{transform:translateY(-2px)}
+    .float-wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+    .float-top{background:linear-gradient(135deg,var(--primary),#f2deb0); color:#2d1b10}
+    .float-music{background:linear-gradient(135deg,var(--secondary),#8b5d36)}
+    .music-panel{position:fixed; left:18px; bottom:18px; z-index:1200; max-width:min(420px, calc(100vw - 36px)); background:rgba(20,13,9,.92); backdrop-filter:blur(18px); border:1px solid rgba(215,184,106,.14); border-radius:22px; padding:14px; box-shadow:var(--shadow); display:none}
+    .music-panel.open{display:block}
+    .music-panel header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:12px}
+    .music-list{margin-top:10px; display:grid; gap:8px}
+    .music-list button{text-align:left; border:none; border-radius:14px; padding:10px 12px; background:rgba(255,255,255,.06); color:#fff; cursor:pointer}
+    .music-list button.active{outline:2px solid rgba(215,184,106,.75)}
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; z-index:2000; padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox .box{max-width:min(980px,95vw); width:100%}
+    .lightbox .close{float:right; width:48px; height:48px; border:none; border-radius:16px; background:rgba(215,184,106,.12); color:#fff; font-size:1.2rem; cursor:pointer; margin-bottom:10px}
+    .lightbox img{width:100%; max-height:78vh; object-fit:contain; border-radius:24px; box-shadow:var(--shadow)}
+    .reveal{opacity:0; transform:translateY(22px); transition:.7s ease}
+    .reveal.visible{opacity:1; transform:none}
+    .mobile-menu{display:none; position:absolute; left:16px; right:16px; top:80px; padding:14px; background:rgba(20,13,9,.96); border:1px solid rgba(215,184,106,.12); border-radius:22px; box-shadow:var(--shadow)}
+    .mobile-menu a{display:block; padding:12px 10px; color:#fff; border-radius:12px}
+    .mobile-menu a:hover{background:rgba(255,255,255,.08)}
+    .hint{color:var(--muted); line-height:1.7}
+    @media (max-width:980px){ .hero-grid,.grid-3,.grid-2,.gallery{grid-template-columns:1fr} .stats{grid-template-columns:1fr; max-width:none} .nav-cta,.menu{display:none} .mobile-toggle{display:inline-flex} .hero{padding-top:110px} .calendar{gap:8px} .dow,.day{min-height:58px; border-radius:14px} }
+    @media (max-width:620px){ .container{width:min(var(--max), calc(100% - 24px))} .nav{min-height:70px} .brand-mark,.logo-fallback{width:48px;height:48px;border-radius:16px} .brand small{display:none} h1{letter-spacing:-.04em} .countdown{grid-template-columns:repeat(2, minmax(0,1fr))} .calendar{grid-template-columns:repeat(7, minmax(0,1fr))} .dow,.day{min-height:48px; padding:8px} .day .num{font-size:.88rem} }
+
+
+    /* Identidad visual refinada: espresso, marfil y dorado cálido */
+    :root{
+      --bg:#130d08;
+      --text:#fffaf0;
+      --muted:#e7dbc7;
+      --primary:#d1ad68;
+      --secondary:#553820;
+      --accent:#f5ead4;
+      --success:#82996a;
+      --violet:#8066a5;
+      --white:#f7f0e4;
+      --red:#b95748;
+      --border:rgba(209,173,104,.24);
+      --shadow:0 22px 58px rgba(0,0,0,.30);
+      --radius:26px;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 12% 5%,rgba(209,173,104,.13),transparent 30%),
+        radial-gradient(ellipse at 90% 24%,rgba(103,76,46,.16),transparent 28%),
+        linear-gradient(180deg,#1d140d 0%,#130d08 48%,#100a06 100%);
+    }
+    .topbar{background:rgba(19,13,8,.82);border-bottom:1px solid rgba(209,173,104,.24)}
+    .topbar.scrolled{background:rgba(19,13,8,.96)}
+    .brand-mark{background:#f8f2e7;border:1px solid rgba(209,173,104,.65);box-shadow:0 8px 25px rgba(0,0,0,.28)}
+    .menu a{color:#eadfcf}
+    .menu a:hover,.menu a:focus{background:rgba(209,173,104,.14);color:#fff7e7}
+    .btn{box-shadow:0 9px 22px rgba(0,0,0,.20);letter-spacing:.01em}
+    .btn-primary{background:linear-gradient(135deg,#e5ca91,#bd9650);color:#28190e;border:1px solid rgba(255,255,255,.2)}
+    .btn-secondary{background:rgba(255,250,240,.055);border-color:rgba(209,173,104,.35);color:#fff8eb}
+    .btn-whatsapp{background:linear-gradient(135deg,#1fbd70,#0c8a69);color:white}
+    .hero{min-height:94svh;padding-top:132px}
+    .hero::before{
+      background:
+        linear-gradient(90deg,rgba(13,8,4,.70),rgba(13,8,4,.48)),
+        radial-gradient(ellipse at 80% 30%,rgba(209,173,104,.16),transparent 40%);
+    }
+    .eyebrow{background:rgba(35,24,15,.72);border-color:rgba(209,173,104,.28);color:#f9efdc}
+    .eyebrow b{color:#e3c27e}
+    .theme-chip{background:rgba(35,24,15,.72);border-color:rgba(209,173,104,.28)}
+    h1,.section-title{color:#fff8eb;text-shadow:0 2px 20px rgba(0,0,0,.16)}
+    .lead{color:#eadfce}
+    .stat{background:linear-gradient(145deg,rgba(255,248,235,.10),rgba(255,248,235,.045));border-color:rgba(209,173,104,.22)}
+    .stat strong{color:#e4c783;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem}
+    .stat span{color:#eee2d0}
+    .hero-card{padding:14px;background:linear-gradient(145deg,rgba(48,32,19,.86),rgba(23,15,9,.92));border-color:rgba(209,173,104,.32)}
+    .hero-art{aspect-ratio:auto;min-height:0;padding:14px;background:linear-gradient(145deg,rgba(209,173,104,.12),rgba(66,43,25,.35))}
+    .hero-art-inner{height:auto;gap:14px}
+    .welcome-video-wrap{position:relative;width:100%;max-width:640px;overflow:hidden;border-radius:22px;border:1px solid rgba(232,205,151,.42);box-shadow:0 20px 44px rgba(0,0,0,.34);background:#080604;margin:0 auto 8px}
+    .welcome-video-wrap video{width:100%;height:auto!important;aspect-ratio:16/9;object-fit:cover;display:block;background:#080604}
+    .video-caption{display:block;padding:10px 14px;text-align:left;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;color:#e7ca8e;background:linear-gradient(90deg,rgba(39,25,14,.98),rgba(39,25,14,.72))}
+    .hero-logo{width:82px;height:82px;border-radius:22px;background:#f7f0e4;border-color:rgba(209,173,104,.52)}
+    .hero-art h3{font-family:'Cormorant Garamond',Georgia,serif;color:#f4dfb4;font-size:1.5rem}
+    .hero-art p{max-width:46ch;color:#e9ddcb}
+    .chip{background:rgba(209,173,104,.13);border-color:rgba(209,173,104,.24);color:#f4dfb4}
+    .section{padding:88px 0;position:relative}
+    .section-soft{background:linear-gradient(180deg,rgba(255,247,230,.025),rgba(255,247,230,.012));border-top:1px solid rgba(209,173,104,.08);border-bottom:1px solid rgba(209,173,104,.08)}
+    .section-kicker,.overline{margin:0 0 10px;color:#d8b76f;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800}
+    .section-title{margin-bottom:16px;line-height:1.08}
+    .section-sub{color:#e4d7c4;font-size:1.05rem;line-height:1.85;max-width:78ch;margin-bottom:34px}
+    .card{background:linear-gradient(145deg,rgba(255,249,238,.09),rgba(255,249,238,.035));border:1px solid rgba(209,173,104,.18);box-shadow:0 18px 48px rgba(0,0,0,.20);border-radius:var(--radius)}
+    .card h3{color:#fff1d5;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.27rem;line-height:1.25}
+    .card p,.card li{color:#e8ddce;line-height:1.8}
+    .identity-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}
+    .identity-feature{padding:32px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(112,79,42,.35),rgba(255,249,238,.055))}
+    .identity-feature::after{content:"✦";position:absolute;right:22px;bottom:-38px;font-size:12rem;color:rgba(224,194,131,.07);line-height:1}
+    .identity-feature h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.7rem,3vw,2.35rem);max-width:15ch}
+    .identity-feature p:not(.overline){max-width:65ch}
+    .feature-mark{font-size:2rem;color:#e4c783;margin-bottom:18px}
+    .identity-stack{display:grid;gap:18px}
+    .identity-stack .card{padding:26px}
+    .values-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .values-row span{padding:10px 15px;border-radius:999px;border:1px solid rgba(209,173,104,.25);background:rgba(209,173,104,.09);color:#f1dfbd;font-weight:700;font-size:.9rem}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .service-card{padding:25px;border-radius:23px;border:1px solid rgba(209,173,104,.18);background:linear-gradient(145deg,rgba(255,249,238,.075),rgba(255,249,238,.025));transition:transform .25s ease,border-color .25s ease,background .25s ease}
+    .service-card:hover{transform:translateY(-5px);border-color:rgba(224,194,131,.48);background:rgba(255,249,238,.09)}
+    .service-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:rgba(209,173,104,.13);border:1px solid rgba(209,173,104,.25);font-size:1.5rem;margin-bottom:17px}
+    .service-card h3{margin:0 0 9px;color:#f8e7c4;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.18rem}
+    .service-card p{margin:0;color:#e5d9c8;line-height:1.75}
+    .note-strip{margin-top:22px;border-left:3px solid #d3b16b;padding:17px 20px;background:rgba(209,173,104,.08);border-radius:0 16px 16px 0;color:#e9ddc9;line-height:1.75}
+    .note-strip strong{color:#f0d59c}
+    .formation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .formation-card{padding:24px;border-radius:22px;border:1px solid rgba(209,173,104,.19);background:rgba(255,249,238,.055)}
+    .formation-card>span{display:inline-block;color:#d8b76f;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;margin-bottom:14px}
+    .formation-card h3{margin:0 0 9px;color:#fff0d2;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.16rem}
+    .formation-card p{margin:0;color:#e5d9c8;line-height:1.75}
+    .formation-quote{margin-top:22px;padding:25px 28px;text-align:center;border-radius:22px;background:linear-gradient(110deg,rgba(209,173,104,.14),rgba(255,249,238,.035));border:1px solid rgba(209,173,104,.20)}
+    .formation-quote span{display:block;color:#f4dfb4;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.2rem,2.5vw,1.8rem)}
+    .formation-quote small{display:block;color:#d6c6ad;margin-top:10px;letter-spacing:.12em;text-transform:uppercase}
+    .meeting-layout{display:grid;grid-template-columns:1fr .92fr;gap:18px;align-items:stretch}
+    .meeting-main{padding:32px;background:linear-gradient(145deg,rgba(128,91,47,.32),rgba(255,249,238,.045))}
+    .meeting-label{color:#e2c17e;text-transform:uppercase;font-size:.75rem;letter-spacing:.15em;font-weight:800}
+    .meeting-time{margin:12px 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2rem,4vw,3rem);color:#fff0d4;line-height:1.1}
+    .meeting-time span{color:#d4b16e}
+    .meeting-main p{color:#e7dbca;line-height:1.8}
+    .meeting-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .meeting-meta span{padding:9px 12px;border-radius:999px;background:rgba(255,249,238,.07);color:#f2e4ce;font-size:.88rem}
+    .countdown-card{display:flex;flex-direction:column;justify-content:center}
+    .time-box{background:rgba(209,173,104,.08);border-color:rgba(209,173,104,.22)}
+    .time-box strong{color:#e6c983;font-family:'Cormorant Garamond',Georgia,serif}
+    .meeting-principles{margin-top:18px}
+    .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .gallery-card{min-height:260px;padding:26px;cursor:default;background:radial-gradient(circle at 80% 15%,rgba(209,173,104,.16),transparent 34%),linear-gradient(145deg,rgba(91,61,34,.32),rgba(255,249,238,.045));border-color:rgba(209,173,104,.20)}
+    .gallery-card::before{background:linear-gradient(180deg,rgba(17,11,6,.02),rgba(17,11,6,.5))}
+    .gallery-symbol{font-size:2.1rem;color:#e3c27e;margin-bottom:auto}
+    .gallery-card h3{color:#fff0d2;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem}
+    .gallery-card p{color:#e7dac7}
+    .enroll-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .enroll-card{padding:32px;border-radius:26px;border:1px solid rgba(209,173,104,.20);background:linear-gradient(145deg,rgba(255,249,238,.08),rgba(255,249,238,.035));box-shadow:0 20px 50px rgba(0,0,0,.20)}
+    .enroll-primary{background:linear-gradient(145deg,rgba(67,115,71,.23),rgba(255,249,238,.055));border-color:rgba(115,172,119,.3)}
+    .enroll-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:rgba(209,173,104,.12);border:1px solid rgba(209,173,104,.23);font-size:1.55rem;margin-bottom:18px}
+    .enroll-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:#fff0d2;margin:0 0 12px}
+    .enroll-card p:not(.overline){color:#e8dccb;line-height:1.8}
+    .contact-number{font-size:clamp(1.65rem,3vw,2.25rem);font-weight:900;letter-spacing:.025em;color:#f0d28e;margin:20px 0;overflow-wrap:anywhere}
+    .privacy-note{color:#cdbda7;font-size:.9rem;line-height:1.7;margin-top:18px}
+    .contact-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .contact-card .btn{margin-top:10px}
+    .map-wrap iframe{filter:grayscale(.12) sepia(.08) saturate(.9)}
+    .footer{background:rgba(0,0,0,.12);border-top-color:rgba(209,173,104,.16)}
+    .footer strong{color:#f1dfbd!important}
+    .floating{bottom:22px}
+    .float-top{background:linear-gradient(135deg,#e4c783,#b88e4d)!important;color:#29190e!important}
+    .music-panel{background:rgba(24,16,10,.98);border-color:rgba(209,173,104,.32)}
+    .music-list button{background:rgba(255,249,238,.07);color:#f8edda;padding:13px 14px;border-radius:15px}
+    .music-list button.active{outline:2px solid rgba(224,194,131,.72);background:rgba(209,173,104,.12)}
+    .mobile-menu{display:block;background:rgba(24,16,10,.98);border-color:rgba(209,173,104,.25)}
+    .mobile-menu[hidden]{display:none!important}
+    [hidden]{display:none!important}
+    @media(max-width:980px){
+      .nav-cta{display:flex;margin-left:auto}
+      .nav-cta>a{display:none}
+      .mobile-toggle{display:inline-flex}
+      .identity-grid,.meeting-layout{grid-template-columns:1fr}
+      .service-grid,.formation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .enroll-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .container{width:min(var(--max),calc(100% - 24px))}
+      .section{padding:68px 0}
+      .section-title{font-size:clamp(1.8rem,8vw,2.5rem)}
+      .section-sub{font-size:1rem;line-height:1.75}
+      .brand-mark,.logo-fallback{width:49px;height:49px;border-radius:15px}
+      .hero{padding-top:105px;min-height:auto;padding-bottom:54px}
+      .hero-grid{gap:24px}
+      .hero-art{padding:10px}
+      .welcome-video-wrap{border-radius:17px}
+      .welcome-video-wrap video{aspect-ratio:16/9}
+      .hero-logo{width:66px;height:66px;border-radius:17px}
+      .hero-art h3{font-size:1.25rem}
+      .stats{grid-template-columns:1fr 1fr;gap:9px}
+      .stat{padding:13px}.stat:last-child{grid-column:1/-1}
+      .stat strong{font-size:1.25rem}
+      .service-grid,.formation-grid,.gallery{grid-template-columns:1fr}
+      .identity-feature,.identity-stack .card,.meeting-main,.enroll-card{padding:23px}
+      .values-row{gap:8px}.values-row span{font-size:.82rem;padding:8px 11px}
+      .countdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .calendar{gap:5px}
+      .dow,.day{padding:6px;min-height:49px;border-radius:11px}
+      .badge{font-size:.62rem;padding:4px 5px;white-space:normal}
+      .floating{right:12px;bottom:12px}.float-btn{width:52px;height:52px;border-radius:16px}
+      .music-panel{left:12px;right:12px;bottom:12px;max-width:none}
+      .footer{padding-bottom:100px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+    .gallery-photo-card{isolation:isolate}
+    .gallery-photo-card .gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .45s ease}
+    .gallery-photo-card:hover .gallery-photo{transform:scale(1.045)}
+    .gallery-photo-card::before{z-index:1;background:linear-gradient(180deg,rgba(14,9,5,.08),rgba(14,9,5,.82))}
+    .gallery-photo-card>div{z-index:2}
+    .gallery-symbol{margin-bottom:24px}
+    .commitment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .commitment-item{display:flex;gap:18px;align-items:flex-start;padding:22px;border-radius:21px;background:rgba(255,249,238,.055);border:1px solid rgba(209,173,104,.16)}
+    .commitment-item>b{font-family:'Cormorant Garamond',Georgia,serif;color:#dfc17f;font-size:1.45rem;line-height:1}
+    .commitment-item h3{margin:0 0 7px;color:#fff0d2;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.17rem}
+    .commitment-item p{margin:0;color:#e5d9c8;line-height:1.7}
+    .faq-panel{margin-top:22px;padding:28px;border-radius:24px;border:1px solid rgba(209,173,104,.20);background:linear-gradient(145deg,rgba(209,173,104,.09),rgba(255,249,238,.035))}
+    .faq-panel h3{font-family:'Cormorant Garamond',Georgia,serif;color:#fff0d2;font-size:1.55rem;margin:0 0 12px}
+    .faq-panel details{border-top:1px solid rgba(209,173,104,.16);padding:15px 0}
+    .faq-panel summary{cursor:pointer;color:#f0dfc4;font-weight:750;line-height:1.5}
+    .faq-panel details p{margin:10px 0 0;color:#e1d4c2;line-height:1.75}
+    .welcome-video-wrap video{max-height:390px}
+    @media(max-width:620px){.commitment-grid{grid-template-columns:1fr}.faq-panel{padding:21px}.gallery-card{min-height:235px}}
+
+  
+
+    /* Tema dinámico del Año Litúrgico */
+    body{transition:background .7s ease,color .45s ease}
+    body[data-liturgical-color]{
+      background:
+        radial-gradient(ellipse at 12% 5%,var(--season-glow),transparent 32%),
+        radial-gradient(ellipse at 90% 24%,var(--season-glow-soft),transparent 30%),
+        linear-gradient(180deg,var(--season-bg-top) 0%,var(--season-bg) 52%,var(--season-bg-bottom) 100%);
+    }
+    body[data-liturgical-color] .topbar{background:var(--season-topbar);border-bottom-color:var(--season-border)}
+    body[data-liturgical-color] .topbar.scrolled{background:var(--season-topbar)}
+    body[data-liturgical-color] .hero::before{
+      background:linear-gradient(90deg,rgba(8,6,5,.74),rgba(8,6,5,.48)),radial-gradient(ellipse at 80% 30%,var(--season-glow),transparent 44%);
+    }
+    body[data-liturgical-color] .theme-chip,
+    body[data-liturgical-color] .eyebrow{border-color:var(--season-border)}
+    body[data-liturgical-color] .eyebrow b,
+    body[data-liturgical-color] .section-kicker,
+    body[data-liturgical-color] .overline,
+    body[data-liturgical-color] .meeting-label,
+    body[data-liturgical-color] .meeting-time span,
+    body[data-liturgical-color] .formation-card>span,
+    body[data-liturgical-color] .gallery-symbol,
+    body[data-liturgical-color] .contact-number,
+    body[data-liturgical-color] .stat strong,
+    body[data-liturgical-color] .time-box strong{color:var(--season-accent)!important}
+    body[data-liturgical-color] .btn-primary{
+      background:linear-gradient(135deg,var(--season-accent),var(--season-accent-deep));
+      color:var(--season-button-text);border-color:rgba(255,255,255,.22)
+    }
+    body[data-liturgical-color] .hero-card,
+    body[data-liturgical-color] .card,
+    body[data-liturgical-color] .service-card,
+    body[data-liturgical-color] .formation-card,
+    body[data-liturgical-color] .meeting-main,
+    body[data-liturgical-color] .enroll-card,
+    body[data-liturgical-color] .commitment-item,
+    body[data-liturgical-color] .faq-panel,
+    body[data-liturgical-color] .formation-quote{border-color:var(--season-border)}
+    body[data-liturgical-color] .section-soft{border-color:var(--season-border)}
+    body[data-liturgical-color] .hero-art{border-color:var(--season-border)}
+    body[data-liturgical-color] .chip,
+    body[data-liturgical-color] .values-row span,
+    body[data-liturgical-color] .meeting-meta span{border-color:var(--season-border)}
+    body[data-liturgical-color] .note-strip{border-left-color:var(--season-accent);background:var(--season-glow-soft)}
+    body[data-liturgical-color] .float-top{background:linear-gradient(135deg,var(--season-accent),var(--season-accent-deep))!important;color:var(--season-button-text)!important}
+    body[data-liturgical-color] .music-list button.active{outline-color:var(--season-accent);background:var(--season-glow-soft)}
+
+
+    .community-photo{position:relative;margin:30px 0 34px;min-height:260px;aspect-ratio:16/7;border-radius:30px;overflow:hidden;border:1px solid var(--season-border,rgba(215,184,106,.25));background:linear-gradient(135deg,rgba(113,83,43,.5),rgba(30,22,15,.94));box-shadow:0 24px 58px rgba(0,0,0,.28);isolation:isolate}
+    .community-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+    .community-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,9,6,.66),rgba(13,9,6,.05) 70%),linear-gradient(0deg,rgba(13,9,6,.5),transparent 45%);pointer-events:none}
+    .community-photo figcaption{position:absolute;left:24px;bottom:20px;z-index:2;color:#fff1d5;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:600;text-shadow:0 2px 15px rgba(0,0,0,.65)}
+    .community-photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#f7e8c9;text-align:center;padding:24px}
+    .community-photo-placeholder span{font-size:3rem;color:var(--season-accent,#d7b86a)}
+    .community-photo-placeholder strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,3vw,2.2rem)}
+    .community-photo-placeholder small{color:#dfd0b7;font-size:.9rem}
+    .community-photo:not(.photo-placeholder-visible) .community-photo-placeholder{display:none}
+    .community-photo.photo-placeholder-visible::after{background:radial-gradient(circle at 50% 35%,rgba(215,184,106,.16),transparent 35%),linear-gradient(135deg,rgba(74,47,26,.35),rgba(13,9,6,.15))}
+    .gospel-card{padding:clamp(20px,3vw,34px);border-radius:28px;border:1px solid var(--season-border,rgba(209,173,104,.24));background:linear-gradient(145deg,rgba(255,249,238,.095),rgba(255,249,238,.035));box-shadow:0 22px 58px rgba(0,0,0,.24)}
+    .gospel-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+    .gospel-heading .overline{margin-bottom:8px}
+    .gospel-heading h3{margin:0;color:#fff1d5;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;text-transform:capitalize}
+    .gospel-season{margin:9px 0 0;color:var(--season-accent,#e3c27e);font-weight:750}
+    .gospel-symbol{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:20px;background:var(--season-glow-soft,rgba(209,173,104,.1));border:1px solid var(--season-border,rgba(209,173,104,.24));color:var(--season-accent,#e3c27e);font-size:2rem}
+    .gospel-intro{padding:18px 20px;margin-bottom:18px;border-radius:18px;background:var(--season-glow-soft,rgba(209,173,104,.08));border:1px solid var(--season-border,rgba(209,173,104,.18))}
+    .gospel-intro strong{color:#fff0d2}
+    .gospel-intro p{margin:7px 0 0;color:#e8ddce;line-height:1.75}
+
+    .gospel-reference{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;line-height:1.3;color:var(--season-accent,#e3c27e);margin:12px 0 8px}
+    .gospel-status{font-size:.92rem;color:#e8ddce;line-height:1.7;margin:8px 0 0}
+    .gospel-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .gospel-fallback{margin:14px 0 0;color:#cdbda7;font-size:.86rem;line-height:1.6}
+    .lectio-reference{margin-bottom:20px;border-color:var(--season-border,rgba(209,173,104,.22));background:linear-gradient(145deg,var(--season-glow-soft,rgba(255,255,255,.07)),rgba(255,255,255,.025))}
+    .lectio-reference h3{margin:4px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:var(--season-accent,#e3c27e)}
+    .lectio-reference p{margin-bottom:0}
+    .lectio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .lectio-step{position:relative;overflow:hidden;padding:24px;border:1px solid var(--season-border,rgba(209,173,104,.18));border-radius:22px;background:linear-gradient(145deg,rgba(255,249,238,.075),rgba(255,249,238,.025));box-shadow:0 16px 38px rgba(0,0,0,.17)}
+    .lectio-number{position:absolute;right:18px;top:12px;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.6rem;font-weight:800;color:var(--season-glow,rgba(209,173,104,.2))}
+    .lectio-icon{font-size:1.8rem;margin-bottom:12px}
+    .lectio-step h3{margin:0 0 9px;color:#fff1d5;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.28rem}
+    .lectio-step p{color:#e8ddce;line-height:1.75}
+    .lectio-question{margin-bottom:0;color:var(--season-accent,#e3c27e)!important;font-weight:750}
+    .lectio-step-action{grid-column:1/-1}
+    .lectio-closing{display:flex;align-items:flex-start;gap:15px;margin-top:20px;padding:22px 24px;border-radius:20px;background:var(--season-glow-soft,rgba(209,173,104,.08));border:1px solid var(--season-border,rgba(209,173,104,.18))}
+    .lectio-closing span{font-size:1.7rem;color:var(--season-accent,#e3c27e)}
+    .lectio-closing p{margin:0;color:#fff0d2;line-height:1.8;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem}
+    @media(max-width:700px){.lectio-grid{grid-template-columns:1fr}.lectio-step-action{grid-column:auto}.gospel-footer .btn{width:100%}}
+    @media(max-width:620px){.community-photo{aspect-ratio:4/3;min-height:240px;border-radius:22px}.community-photo figcaption{left:17px;right:17px;bottom:16px}.gospel-card{padding:17px}.gospel-heading{align-items:flex-start}.gospel-symbol{width:48px;height:48px;border-radius:15px;font-size:1.5rem}}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img id="logoImg" class="brand-mark" src="logo.png" alt="Logo de los Monaguillos" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='grid';" />
+        <div id="logoFallback" class="logo-fallback" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 4l6.4 13 14.4 2.1-10.4 10.1 2.4 14.3L32 36.8 19.6 43.5 22 29.2 11.6 19.1 26 17 32 4z"/><path d="M32 20l2.4 4.8 5.3.8-3.8 3.7.9 5.3L32 31.2 27.2 34l.9-5.3-3.8-3.7 5.3-.8L32 20z" fill="#120c08" opacity=".28"/></svg>
+        </div>
+        <span>Monaguillos <small>San Martín de Porres</small></span>
+      </a>
+      <nav class="menu" aria-label="Navegación principal">
+        <a href="#quienes">Nuestra comunidad</a>
+        <a href="#servicio">Servicio al altar</a>
+        <a href="#formacion">Formación</a>
+        <a href="#reuniones">Reuniones</a>
+        <a href="#calendario">Calendario</a>
+        <a href="#evangelio">Evangelio del día</a>
+        <a href="#lectio">Lectura Divina</a>
+        <a href="#inscripcion">Inscripción</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-secondary" href="#inscripcion">Inscribirme</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/51981334826?text=Hola%2C%20deseo%20informaci%C3%B3n%20para%20inscribirme%20al%20grupo%20de%20Monaguillos%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn btn-secondary mobile-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+    <div class="container mobile-menu" id="mobileMenu" hidden>
+      <a href="#quienes">Nuestra comunidad</a>
+      <a href="#servicio">Servicio al altar</a>
+      <a href="#formacion">Formación</a>
+      <a href="#reuniones">Reuniones</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#evangelio">Evangelio del día</a>
+      <a href="#lectio">Lectura Divina</a>
+      <a href="#galeria">Galería</a>
+      <a href="#inscripcion">Inscripción</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">✦ <b>Parroquia Santuario San Martín de Porres</b> · Ministerio de servicio al altar</div>
+          <div class="theme-chip" id="themeChip"><span class="theme-dot"></span><span id="themeLabel">Año litúrgico</span></div>
+          <h1>Servimos con reverencia, alegría y amor al Señor</h1>
+          <p class="lead">Bienvenido a la comunidad de Monaguillos de la Parroquia Santuario San Martín de Porres. Somos niños y jóvenes que, con fe y alegría, aprendemos a servir en las celebraciones litúrgicas, a vivir la Eucaristía y a crecer como hermanos. Este espacio te acerca a nuestra misión, formación, actividades e inscripción.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#inscripcion">Ver inscripción</a>
+            <a class="btn btn-secondary" href="#reuniones">Horario de reuniones</a>
+            <button class="btn btn-secondary" id="musicToggle">▶ Música</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>7–20</strong><span>Edad sugerida para integrarse</span></div>
+            <div class="stat"><strong>Domingos</strong><span>Nuestro encuentro semanal</span></div>
+            <div class="stat"><strong>5:00 p. m.</strong><span>Hora de reunión</span></div>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Presentación">
+          <div class="hero-art">
+            <div class="hero-art-inner">
+              <div class="welcome-video-wrap">
+                <video autoplay muted loop playsinline controls preload="metadata" poster="logo.png" aria-label="Video de bienvenida de los Monaguillos">
+                  <source src="bienvenida.mp4" type="video/mp4" />
+                  Tu navegador no puede reproducir este video. Puedes abrirlo desde un navegador actualizado.
+                </video>
+                <span class="video-caption">Nuestra alegría de servir</span>
+              </div>
+              <div class="hero-logo" aria-hidden="true">
+                <img id="logoHero" src="logo.png" alt="" onerror="this.style.display='none'" />
+              </div>
+              <div class="chip">Parroquia Santuario San Martín de Porres</div>
+              <h3>Un servicio que nace de la fe</h3>
+              <p>Con sencillez, oración y espíritu fraterno, acompañamos el altar y participamos de la vida de nuestra comunidad.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="quienes" class="section section-soft">
+      <div class="container">
+        <div class="section-kicker reveal">Nuestra identidad</div>
+        <h2 class="section-title reveal">Una comunidad que aprende a servir</h2>
+        <p class="section-sub reveal">Ser monaguillo es responder con generosidad a una invitación especial: estar cerca de Jesús, participar con atención en la liturgia y colaborar para que cada celebración se viva con orden, belleza y recogimiento. Nuestro servicio no busca llamar la atención; busca ayudar a que toda la comunidad pueda encontrarse con el Señor.</p>
+
+        <figure class="community-photo reveal" aria-label="Fotografía de la comunidad de monaguillos">
+          <img src="monaguillos-comunidad.jpg" alt="Comunidad de monaguillos de la Parroquia Santuario San Martín de Porres" onerror="this.hidden=true;this.parentElement.classList.add('photo-placeholder-visible');" />
+          <div class="community-photo-placeholder" aria-hidden="true"><span>✝</span><strong>Monaguillos · San Martín de Porres</strong><small>Fe que se comparte, servicio que nos une</small></div>
+          <figcaption>Una familia que aprende, celebra y sirve unida alrededor de Cristo.</figcaption>
+        </figure>
+
+        <div class="identity-grid">
+          <article class="card identity-feature reveal">
+            <div class="feature-mark">✦</div>
+            <p class="overline">Nuestra misión</p>
+            <h3>Servir al altar y crecer en la fe</h3>
+            <p>Acompañamos al sacerdote y al diácono en las tareas litúrgicas que nos son confiadas. Al mismo tiempo, aprendemos a rezar, escuchar la Palabra, participar de la Eucaristía y llevar el espíritu de servicio a nuestra familia, colegio y parroquia.</p>
+          </article>
+          <div class="identity-stack">
+            <article class="card reveal"><p class="overline">Nuestra visión</p><h3>Una fe que se convierte en servicio</h3><p>Queremos formar una comunidad unida, responsable y alegre, donde cada integrante descubra sus dones y los ponga al servicio de Dios y de los demás.</p></article>
+            <article class="card reveal"><p class="overline">Nuestra espiritualidad</p><h3>Orar, participar y dar ejemplo</h3><p>La cercanía al altar nos invita a vivir con humildad, respeto, puntualidad y amor a la Iglesia, dentro y fuera de las celebraciones.</p></article>
+          </div>
+        </div>
+        <div class="values-row reveal" aria-label="Valores de los monaguillos">
+          <span>Fe</span><span>Reverencia</span><span>Responsabilidad</span><span>Fraternidad</span><span>Humildad</span><span>Alegría</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicio" class="section">
+      <div class="container">
+        <div class="section-kicker reveal">Nuestra tarea en la liturgia</div>
+        <h2 class="section-title reveal">¿Qué hace un monaguillo?</h2>
+        <p class="section-sub reveal">El monaguillo es un servidor laico que colabora, de acuerdo con la organización de cada celebración y las indicaciones de los responsables, para que los ritos se desarrollen con dignidad y fluidez. Las tareas se distribuyen según la edad, preparación y experiencia de cada integrante.</p>
+        <div class="service-grid">
+          <article class="service-card reveal"><span class="service-icon">✝</span><h3>Acompañar la procesión</h3><p>Participar en la procesión de entrada y salida; cuando corresponde, llevar la cruz procesional y acompañar con los cirios.</p></article>
+          <article class="service-card reveal"><span class="service-icon">🕯</span><h3>Servir con los cirios</h3><p>Portar las velas en los momentos indicados, especialmente en las procesiones y en la proclamación del Evangelio, según la organización litúrgica.</p></article>
+          <article class="service-card reveal"><span class="service-icon">📖</span><h3>Asistir con el misal</h3><p>Acercar o sostener el libro litúrgico cuando el sacerdote lo necesita fuera del altar, siguiendo las indicaciones recibidas.</p></article>
+          <article class="service-card reveal"><span class="service-icon">🕊</span><h3>Colaborar con el incienso</h3><p>En las celebraciones que lo contemplan y tras recibir preparación, ayudar con el incensario y la naveta de manera cuidadosa y reverente.</p></article>
+          <article class="service-card reveal"><span class="service-icon">🍞</span><h3>Acompañar la preparación de los dones</h3><p>Colaborar en los momentos previstos para acercar el pan, el vino, el agua y los elementos necesarios, según la función asignada.</p></article>
+          <article class="service-card reveal"><span class="service-icon">🤝</span><h3>Estar atentos y disponibles</h3><p>Preparar con anticipación lo necesario, mantener el orden y ayudar al sacerdote, al diácono y al equipo litúrgico en las tareas confiadas.</p></article>
+        </div>
+        <div class="note-strip reveal"><strong>Una precisión importante:</strong> el servicio del monaguillo es una colaboración litúrgica. No reemplaza las funciones propias del sacerdote o del diácono ni autoriza por sí mismo a distribuir la Comunión; cada tarea se realiza conforme a las normas de la Iglesia y a las indicaciones parroquiales.</div>
+      </div>
+    </section>
+
+    <section id="formacion" class="section section-soft">
+      <div class="container">
+        <div class="section-kicker reveal">Aprender para servir mejor</div>
+        <h2 class="section-title reveal">Nuestra formación</h2>
+        <p class="section-sub reveal">La formación de un monaguillo no se limita a memorizar movimientos. Nos ayuda a comprender lo que celebramos, reconocer los signos de la liturgia y descubrir que cada gesto exterior debe expresar una disposición interior de fe.</p>
+        <div class="formation-grid">
+          <article class="formation-card reveal"><span>01</span><h3>La Santa Misa</h3><p>Conocer sus partes —ritos iniciales, liturgia de la Palabra, liturgia eucarística y ritos de conclusión— y comprender el sentido de las respuestas, posturas y silencios.</p></article>
+          <article class="formation-card reveal"><span>02</span><h3>Objetos y espacios litúrgicos</h3><p>Identificar el altar, ambón, sede, credencia, cáliz, patena, copón, corporal, purificador, misal, cruz, cirios e incensario, aprendiendo el cuidado que merecen.</p></article>
+          <article class="formation-card reveal"><span>03</span><h3>Tiempos y colores litúrgicos</h3><p>Reconocer Adviento, Navidad, Cuaresma, Triduo Pascual, Pascua y Tiempo Ordinario, así como el sentido de los colores que acompañan las celebraciones.</p></article>
+          <article class="formation-card reveal"><span>04</span><h3>Gestos y comportamiento</h3><p>Practicar genuflexiones, inclinaciones, procesiones, ubicación y desplazamientos; cuidar el silencio, la atención, la postura y el respeto en el presbiterio.</p></article>
+          <article class="formation-card reveal"><span>05</span><h3>Oración y vida cristiana</h3><p>Fortalecer la amistad con Jesús mediante la oración, la escucha del Evangelio, la participación en la Eucaristía y el testimonio cotidiano.</p></article>
+          <article class="formation-card reveal"><span>06</span><h3>Trabajo en equipo</h3><p>Aprender a coordinar, respetar los turnos, cuidar los materiales, llegar a tiempo y apoyar a los compañeros con espíritu de servicio.</p></article>
+        </div>
+        <div class="formation-quote reveal"><span>“El que quiera ser el primero, que sea el servidor de todos”.</span><small>Marcos 9, 35</small></div>
+      </div>
+    </section>
+
+    <section id="reuniones" class="section">
+      <div class="container">
+        <div class="section-kicker reveal">Caminamos juntos</div>
+        <h2 class="section-title reveal">Un encuentro para crecer y prepararnos</h2>
+        <p class="section-sub reveal">Cada semana reservamos un espacio para aprender, practicar, compartir y fortalecer nuestra amistad. La reunión es una oportunidad para prepararnos mejor para el servicio y para acompañarnos como comunidad.</p>
+        <div class="meeting-layout">
+          <div class="meeting-main card reveal">
+            <div class="meeting-label">Encuentro semanal</div>
+            <div class="meeting-time">Domingo <span>·</span> 5:00 p. m.</div>
+            <p>Nos reunimos todos los domingos a las 5:00 p. m. en la parroquia. La edad sugerida para integrarse es de 7 a 20 años; también pueden escribir para recibir orientación sobre el proceso de incorporación.</p>
+            <div class="meeting-meta"><span>📍 Parroquia Santuario San Martín de Porres</span><span>👥 Formación y fraternidad</span></div>
+          </div>
+          <div class="card countdown-card reveal">
+            <h3>Cuenta regresiva para la próxima reunión</h3>
+            <div class="countdown" aria-live="polite">
+              <div class="time-box"><strong id="cdDays">00</strong><span>Días</span></div>
+              <div class="time-box"><strong id="cdHours">00</strong><span>Horas</span></div>
+              <div class="time-box"><strong id="cdMinutes">00</strong><span>Minutos</span></div>
+              <div class="time-box"><strong id="cdSeconds">00</strong><span>Segundos</span></div>
+            </div>
+            <p class="countdown-note" id="cdMessage">Calculando la siguiente reunión...</p>
+          </div>
+        </div>
+        <div class="grid-3 meeting-principles">
+          <article class="card reveal"><h3>Prepararnos</h3><p>Repasamos los turnos, las funciones y los signos litúrgicos para llegar a cada celebración con seguridad.</p></article>
+          <article class="card reveal"><h3>Compartir</h3><p>Construimos amistad, compañerismo y confianza; todos aprendemos y ayudamos a quien recién comienza.</p></article>
+          <article class="card reveal"><h3>Comprometernos</h3><p>La constancia en las reuniones nos permite servir de forma coordinada y responsable.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compromiso" class="section">
+      <div class="container">
+        <div class="section-kicker reveal">Una vocación de servicio</div>
+        <h2 class="section-title reveal">El compromiso de un monaguillo</h2>
+        <p class="section-sub reveal">El servicio comienza antes de acercarse al altar: se construye con una actitud dispuesta, un corazón atento y el deseo de ayudar. Cada integrante crece poco a poco, acompañado por sus formadores y por la comunidad parroquial.</p>
+        <div class="commitment-grid">
+          <article class="commitment-item reveal"><b>01</b><div><h3>Puntualidad</h3><p>Llegar con tiempo para prepararse, revisar las indicaciones y comenzar la celebración sin apuros.</p></div></article>
+          <article class="commitment-item reveal"><b>02</b><div><h3>Reverencia</h3><p>Cuidar los gestos, el silencio y la actitud, recordando que la liturgia es oración de toda la Iglesia.</p></div></article>
+          <article class="commitment-item reveal"><b>03</b><div><h3>Responsabilidad</h3><p>Conocer la tarea asignada, cuidar los objetos litúrgicos y cumplir cada indicación con atención.</p></div></article>
+          <article class="commitment-item reveal"><b>04</b><div><h3>Fraternidad</h3><p>Tratar con respeto a los compañeros, ayudar a quien está aprendiendo y trabajar como un solo equipo.</p></div></article>
+        </div>
+        <div class="faq-panel reveal">
+          <h3>Preguntas frecuentes</h3>
+          <details><summary>¿Necesito tener experiencia para acercarme al grupo?</summary><p>No es necesario llegar sabiéndolo todo. La formación permite conocer poco a poco las partes de la Misa, los objetos litúrgicos y las tareas de servicio. Lo importante es tener disposición para aprender.</p></details>
+          <details><summary>¿A qué edades está dirigido el grupo?</summary><p>La edad sugerida para integrarse es de 7 a 20 años. Para resolver dudas sobre la incorporación, puedes comunicarte con Ricardo.</p></details>
+          <details><summary>¿Cuándo son las reuniones?</summary><p>Los encuentros se realizan todos los domingos a las 5:00 p. m. en la Parroquia Santuario San Martín de Porres.</p></details>
+          <details><summary>¿Qué se aprende durante la formación?</summary><p>Se aprende sobre la celebración eucarística, el año litúrgico, los libros y objetos utilizados en la liturgia, los gestos y posturas, la oración y el trabajo en equipo.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendario" class="section">
+      <div class="container">
+        <div class="toolbar reveal">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px">Calendario litúrgico y parroquial</h2>
+            <p class="section-sub" style="margin:0">Consulta las celebraciones principales, los tiempos litúrgicos y las actividades de nuestra parroquia. El calendario muestra los colores e íconos de cada tiempo y destaca la próxima fecha.</p>
+          </div>
+          <div class="month-nav">
+            <button id="prevMonth" aria-label="Mes anterior">‹</button>
+            <div class="month-name" id="monthName"></div>
+            <button id="nextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+        <div class="legend reveal">
+          <div class="legend-item"><span class="dot green"></span> Tiempo ordinario</div>
+          <div class="legend-item"><span class="dot violet"></span> Adviento y Cuaresma</div>
+          <div class="legend-item"><span class="dot white"></span> Navidad, Pascua y solemnidades</div>
+          <div class="legend-item"><span class="dot red"></span> Mártires, Pasión y Pentecostés</div>
+          <div class="legend-item"><span class="dot gold"></span> Recordatorio especial</div>
+        </div>
+        <div class="calendar reveal" id="calendar"></div>
+        <div class="card reveal" style="margin-top:16px">
+          <h3 style="margin-top:0">Próxima celebración</h3>
+          <p id="nextCelebration" style="margin-bottom:0">Cargando próxima celebración...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evangelio" class="section section-soft">
+      <div class="container">
+        <div class="section-kicker reveal">La Palabra que nos guía</div>
+        <h2 class="section-title reveal">Evangelio del día</h2>
+        <p class="section-sub reveal">Cada día presentamos la cita del Evangelio correspondiente al calendario litúrgico. La lectura completa se abre en una página externa, sin insertar sitios que puedan bloquear la conexión.</p>
+
+        <article class="gospel-card">
+          <div class="gospel-heading">
+            <div>
+              <p class="overline">Lectura diaria · Iglesia católica</p>
+              <h3 id="gospelDate">Jueves, 24 de diciembre de 2026</h3>
+              <p id="gospelSeason" class="gospel-season">Jueves de la cuarta semana de Adviento · Color litúrgico: morado.</p>
+            </div>
+            <div class="gospel-symbol" aria-hidden="true">✝</div>
+          </div>
+
+          <div class="gospel-intro">
+            <strong>Evangelio según el calendario litúrgico</strong>
+            <p id="gospelReference" class="gospel-reference">Evangelio: Lucas 1, 67-79</p>
+            <p id="gospelStatus" class="gospel-status" aria-live="polite">La referencia de hoy ya está disponible. Abre la lectura completa para leer el texto bíblico.</p>
+          </div>
+
+          <div class="gospel-footer">
+            <a id="gospelSourceLink" class="btn btn-primary" href="https://bible.usccb.org/es/bible/lecturas/122426.cfm" target="_blank" rel="noopener">Leer el Evangelio completo ↗</a>
+            <a id="liturgicalSourceLink" class="btn btn-secondary" href="https://liturcal.org/es/" target="_blank" rel="noopener">Consultar calendario litúrgico ↗</a>
+          </div>
+
+          <p class="gospel-fallback">La cita bíblica se renueva con el calendario diario de Lima. El texto completo se consulta en la página de lecturas de la USCCB, que se abre en otra pestaña para evitar errores de conexión o bloqueo de contenido incrustado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lectio" class="section">
+      <div class="container">
+        <div class="section-kicker reveal">Oración personal y comunitaria</div>
+        <h2 class="section-title reveal">Lectura Divina (Lectio Divina): orar con la Palabra</h2>
+        <p class="section-sub reveal">La Lectio Divina —también llamada lectura orante de la Palabra— es una manera sencilla de acercarnos a la Sagrada Escritura: leemos con atención, meditamos, respondemos a Dios en oración, guardamos silencio y llevamos lo escuchado a nuestra vida.</p>
+
+        <div class="lectio-reference card reveal">
+          <span class="overline">Para comenzar hoy</span>
+          <h3 id="lectioReference">Evangelio del día</h3>
+          <p>Abre primero la lectura completa en el botón «Leer el Evangelio completo» de la sección anterior. Después, recorre estos cinco momentos sin prisa.</p>
+        </div>
+
+        <div class="lectio-grid">
+          <article class="lectio-step reveal">
+            <span class="lectio-number">01</span>
+            <div class="lectio-icon">📖</div>
+            <h3>Lectio · Leer</h3>
+            <p>Lee el Evangelio despacio, preferiblemente dos veces. Presta atención a los personajes, las palabras y las acciones. No busques terminar rápido: escucha lo que dice el texto.</p>
+            <p class="lectio-question">Pregúntate: ¿Qué dice el Evangelio?</p>
+          </article>
+
+          <article class="lectio-step reveal">
+            <span class="lectio-number">02</span>
+            <div class="lectio-icon">💭</div>
+            <h3>Meditatio · Meditar</h3>
+            <p>Detente en una palabra o frase que haya llamado tu atención. Piensa qué puede enseñarte Jesús a través de ella y qué relación tiene con lo que estás viviendo.</p>
+            <p class="lectio-question">Pregúntate: ¿Qué me dice Dios hoy?</p>
+          </article>
+
+          <article class="lectio-step reveal">
+            <span class="lectio-number">03</span>
+            <div class="lectio-icon">🙏</div>
+            <h3>Oratio · Orar</h3>
+            <p>Habla con Dios con sencillez. Dale gracias, pídele ayuda, presenta tus preocupaciones y responde a su Palabra con tus propias palabras.</p>
+            <p class="lectio-question">Pregúntate: ¿Qué quiero responderle al Señor?</p>
+          </article>
+
+          <article class="lectio-step reveal">
+            <span class="lectio-number">04</span>
+            <div class="lectio-icon">🕊️</div>
+            <h3>Contemplatio · Contemplar</h3>
+            <p>Permanece unos momentos en silencio ante Dios. No necesitas muchas palabras. Descansa en su presencia y deja que su Palabra ilumine tu corazón.</p>
+            <p class="lectio-question">Pregúntate: ¿A qué me invita la presencia de Dios?</p>
+          </article>
+
+          <article class="lectio-step lectio-step-action reveal">
+            <span class="lectio-number">05</span>
+            <div class="lectio-icon">❤️</div>
+            <h3>Actio · Llevar a la vida</h3>
+            <p>Elige un gesto concreto para vivir el Evangelio hoy: servir con más alegría, perdonar, ayudar en casa, escuchar a alguien o cumplir con responsabilidad tu servicio en la parroquia.</p>
+            <p class="lectio-question">Pregúntate: ¿Qué voy a poner en práctica hoy?</p>
+          </article>
+        </div>
+
+        <div class="lectio-closing reveal">
+          <span aria-hidden="true">✦</span>
+          <p>«Habla, Señor, que tu siervo escucha». Que cada monaguillo aprenda a escuchar a Jesús primero en el corazón, para después servirlo con alegría en el altar y en la vida.</p>
+        </div>
+      </div>
+    </section>
+
+<section id="galeria" class="section section-soft">
+      <div class="container">
+        <div class="section-kicker reveal">Recuerdos de nuestra comunidad</div>
+        <h2 class="section-title reveal">Momentos que construyen nuestra historia</h2>
+        <p class="section-sub reveal">Nuestra comunidad se construye en el altar y también en cada encuentro, jornada de formación y experiencia compartida. Aquí reunimos recuerdos que reflejan la alegría de servir, aprender y crecer juntos en la fe.</p>
+        <div class="gallery">
+          <article class="gallery-card gallery-photo-card reveal"><img class="gallery-photo" src="foto1.jpg" alt="Monaguillos durante el servicio al altar" onerror="this.style.display='none'"><div class="gallery-symbol">✦</div><div><h3>Servicio al altar</h3><p>La alegría de acompañar las celebraciones de nuestra parroquia.</p></div></article>
+          <article class="gallery-card gallery-photo-card reveal"><img class="gallery-photo" src="foto2.jpg" alt="Jornada de formación de los monaguillos" onerror="this.style.display='none'"><div class="gallery-symbol">✝</div><div><h3>Fe y formación</h3><p>Aprendizajes, oración y preparación para servir con mayor entrega.</p></div></article>
+          <article class="gallery-card gallery-photo-card reveal"><img class="gallery-photo" src="foto3.jpg" alt="Convivencia del grupo de monaguillos" onerror="this.style.display='none'"><div class="gallery-symbol">🤝</div><div><h3>Amistad y comunidad</h3><p>Convivencias y experiencias que fortalecen nuestros lazos.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscripcion" class="section">
+      <div class="container">
+        <div class="section-kicker reveal">Te esperamos</div>
+        <h2 class="section-title reveal">Da el primer paso y conoce nuestra comunidad</h2>
+        <p class="section-sub reveal">Nos alegra recibir a niños y jóvenes que desean acercarse a la liturgia y aprender a servir. Puedes solicitar información directamente por WhatsApp con Ricardo o completar el formulario de inscripción.</p>
+        <div class="enroll-grid">
+          <article class="enroll-card enroll-primary reveal">
+            <div class="enroll-icon">✉</div>
+            <p class="overline">Contacto directo</p>
+            <h3>Inscripción mediante WhatsApp</h3>
+            <p>Escribe a Ricardo para recibir información sobre el grupo, las reuniones y los pasos para integrarte.</p>
+            <div class="contact-number">+51 981 334 826</div>
+            <a class="btn btn-whatsapp btn-strong" target="_blank" rel="noopener" href="https://wa.me/51981334826?text=Hola%2C%20deseo%20informaci%C3%B3n%20para%20inscribirme%20al%20grupo%20de%20Monaguillos%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres.">Escribir a Ricardo</a>
+          </article>
+          <article class="enroll-card reveal">
+            <div class="enroll-icon">📋</div>
+            <p class="overline">Formulario oficial</p>
+            <h3>Inscripción mediante formulario</h3>
+            <p>También puedes registrar tus datos a través del formulario oficial. La información enviada se recibe en la cuenta de Google asociada al formulario y en su hoja de respuestas, si está vinculada.</p>
+            <a class="btn btn-primary" href="https://forms.gle/BUZ9Pn9LhVUzT68a8" target="_blank" rel="noopener">Abrir formulario de inscripción</a>
+          </article>
+        </div>
+        <p class="privacy-note reveal">Si el postulante es menor de edad, recomendamos que complete el proceso con conocimiento y acompañamiento de su madre, padre o tutor.</p>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section-soft">
+      <div class="container">
+        <div class="section-kicker reveal">Estamos cerca</div>
+        <h2 class="section-title reveal">Visítanos y conoce nuestra parroquia</h2>
+        <p class="section-sub reveal">La comunidad de monaguillos forma parte de la vida de la Parroquia Santuario San Martín de Porres. Acércate para conocer el servicio y conversar sobre cómo integrarte.</p>
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3>Ubicación de la parroquia</h3>
+            <p>Consulta la ubicación y planifica tu visita.</p>
+            <div class="map-wrap">
+              <iframe src="https://www.google.com/maps?q=Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres%20Lima%20Per%C3%BA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de la parroquia"></iframe>
+            </div>
+          </div>
+          <div class="card contact-card reveal">
+            <h3>Comunícate con nosotros</h3>
+            <p>Para recibir información sobre el grupo, los horarios y la inscripción, escribe directamente a Ricardo.</p>
+            <div class="contact-number">+51 981 334 826</div>
+            <a class="btn btn-whatsapp btn-strong" target="_blank" rel="noopener" href="https://wa.me/51981334826?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20los%20Monaguillos%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres.">Contactar a Ricardo por WhatsApp</a>
+            <a class="btn btn-secondary" href="#inicio">Volver al inicio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><strong>Monaguillos · Parroquia Santuario San Martín de Porres</strong><div>Servimos con fe, reverencia y alegría.</div></div>
+        <div>Reuniones: domingos · 5:00 p. m. · Edad sugerida: 7 a 20 años.</div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="floating" aria-label="Acciones flotantes">
+    <a class="float-btn float-wa" href="https://wa.me/51981334826?text=Hola%2C%20deseo%20informaci%C3%B3n%20para%20inscribirme%20al%20grupo%20de%20Monaguillos%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres." target="_blank" rel="noopener" aria-label="WhatsApp de Ricardo">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.2.2 11.8c0 2.1.6 4.2 1.7 6L0 24l6.4-1.8a11.7 11.7 0 0 0 5.7 1.4h0c6.6 0 11.9-5.2 11.9-11.8 0-3.2-1.3-6.2-3.5-8.3ZM12.1 21.7a9.8 9.8 0 0 1-5.0-1.3l-.4-.2-3.8 1.1 1-3.7-.3-.4a9.8 9.8 0 1 1 8.5 4.5Zm5.7-7.5c-.3-.2-1.6-.8-1.8-.9s-.4-.2-.6.2-.7.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.4-.4c.1-.1.2-.3.3-.5s0-.3-.1-.5c-.1-.2-.6-1.5-.8-2.1-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3s-1 1-1 2.4 1 2.7 1.1 2.9c.1.2 2.1 3.2 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.8-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
+    </a>
+    <button class="float-btn float-music" id="musicToggle2" aria-label="Reproducir o pausar música">▶</button>
+    <a class="float-btn float-top" href="#inicio" aria-label="Volver arriba">↑</a>
+  </div>
+
+  <div class="music-panel" id="musicPanel" aria-label="Música">
+    <header>
+      <h4>Música</h4>
+      <button class="btn btn-secondary" id="musicClose" style="padding:10px 12px">Cerrar</button>
+    </header>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-primary" id="musicPlayPause" style="padding:12px 16px">▶ Reproducir</button>
+      <button class="btn btn-secondary" id="musicStop" style="padding:12px 16px">⏹ Detener</button>
+    </div>
+    <audio id="audioPlayer" controls preload="none" style="width:100%"></audio>
+    <div class="music-list" id="musicList"></div>
+    
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="box">
+      <button class="close" id="closeLightbox" aria-label="Cerrar">×</button>
+      <img id="lightboxImg" alt="Vista ampliada" />
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const topbar = document.getElementById('topbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const revealEls = document.querySelectorAll('.reveal');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const cdMessage = document.getElementById('cdMessage');
+      const nextCelebration = document.getElementById('nextCelebration');
+      const calendarEl = document.getElementById('calendar');
+      const monthNameEl = document.getElementById('monthName');
+      const prevMonth = document.getElementById('prevMonth');
+      const nextMonth = document.getElementById('nextMonth');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeLightbox = document.getElementById('closeLightbox');
+      const musicPanel = document.getElementById('musicPanel');
+      const musicToggle = document.getElementById('musicToggle');
+      const musicToggle2 = document.getElementById('musicToggle2');
+      const musicClose = document.getElementById('musicClose');
+      const musicPlayPause = document.getElementById('musicPlayPause');
+      const musicStop = document.getElementById('musicStop');
+      const musicList = document.getElementById('musicList');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeDot = document.querySelector('.theme-dot');
+      const themeChip = document.getElementById('themeChip');
+      const floatTop = document.querySelector('.float-top');
+      const audio = document.getElementById('audioPlayer');
+      const gospelDateEl = document.getElementById('gospelDate');
+      const gospelSeasonEl = document.getElementById('gospelSeason');
+      const gospelReferenceEl = document.getElementById('gospelReference');
+      const gospelStatusEl = document.getElementById('gospelStatus');
+      const gospelSourceLink = document.getElementById('gospelSourceLink');
+      const liturgicalSourceLink = document.getElementById('liturgicalSourceLink');
+      const lectioReferenceEl = document.getElementById('lectioReference');
+
+      if (topbar) window.addEventListener('scroll', () => topbar.classList.toggle('scrolled', window.scrollY > 8));
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          const open = mobileMenu.hasAttribute('hidden');
+          if (open) mobileMenu.removeAttribute('hidden'); else mobileMenu.setAttribute('hidden', '');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          mobileMenu.setAttribute('hidden', '');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.14});
+      revealEls.forEach(el => io.observe(el));
+
+
+      function nextSunday5pm(now = new Date()){
+        const target = new Date(now);
+        const day = target.getDay();
+        let diffDays = (7 - day) % 7;
+        target.setHours(17,0,0,0);
+        if (diffDays === 0 && now >= target) diffDays = 7;
+        target.setDate(target.getDate() + diffDays);
+        return target;
+      }
+      function updateCountdown(){
+        if (!cdDays || !cdHours || !cdMinutes || !cdSeconds || !cdMessage) return;
+        const now = new Date();
+        const target = nextSunday5pm(now);
+        const diff = target - now;
+        cdDays.textContent = String(Math.max(0, Math.floor(diff / 86400000))).padStart(2, '0');
+        cdHours.textContent = String(Math.max(0, Math.floor((diff / 3600000) % 24))).padStart(2, '0');
+        cdMinutes.textContent = String(Math.max(0, Math.floor((diff / 60000) % 60))).padStart(2, '0');
+        cdSeconds.textContent = String(Math.max(0, Math.floor((diff / 1000) % 60))).padStart(2, '0');
+        cdMessage.textContent = 'Reunión de monaguillos todos los domingos a las 5:00 p. m.';
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      function easterDate(y){
+        const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31)-1,day=((h+l-7*m+114)%31)+1;
+        return new Date(y,month,day);
+      }
+      const addDays=(d,n)=>new Date(d.getTime()+n*86400000);
+      function firstSundayOfAdvent(y){ const christmas=new Date(y,11,25); const start=new Date(christmas); start.setDate(christmas.getDate()-28); while(start.getDay()!==0) start.setDate(start.getDate()+1); return start; }
+      function baptismOfLord(y){ const jan6=new Date(y,0,6); const s=new Date(jan6); do { s.setDate(s.getDate()+1); } while(s.getDay()!==0); return s; }
+      const holyWeek = y => ({ ash:addDays(easterDate(y),-46), palm:addDays(easterDate(y),-7), thu:addDays(easterDate(y),-3), fri:addDays(easterDate(y),-2), sat:addDays(easterDate(y),-1), easter:easterDate(y), pent:addDays(easterDate(y),49), trinity:addDays(easterDate(y),56), corpus:addDays(easterDate(y),60), sacred:addDays(easterDate(y),68), christ:(()=>{ const d=new Date(y,10,23); while(d.getDay()!==0) d.setDate(d.getDate()+1); return d; })() });
+
+      function liturgicalSeason(date){
+        const y=date.getFullYear();
+        const hw=holyWeek(y);
+        const advent=firstSundayOfAdvent(y);
+        const baptism=baptismOfLord(y);
+        const christmasStartPreviousYear=new Date(y-1,11,25);
+        const christmasStartThisYear=new Date(y,11,25);
+        const day=new Date(y,date.getMonth(),date.getDate());
+
+        // La Navidad continúa desde el 25 de diciembre anterior hasta el Bautismo del Señor.
+        if(day>=christmasStartThisYear || (day>=christmasStartPreviousYear && day<=baptism)) return {season:'Navidad', color:'white'};
+        if(day>=advent && day<christmasStartThisYear) return {season:'Adviento', color:'violet'};
+        if(day>=hw.ash && day<hw.thu) return {season:'Cuaresma', color:'violet'};
+        if(day>=hw.thu && day<=hw.sat) return {season:'Triduo Pascual', color:'red'};
+        if(day>=hw.easter && day<=hw.pent) return {season:'Pascua', color:'white'};
+        return {season:'Tiempo ordinario', color:'green'};
+      }
+
+      const liturgicalPalettes={
+        green:{season:'Tiempo ordinario',accent:'#9bb981',deep:'#5f7f48',buttonText:'#172312',glow:'rgba(104,145,79,.22)',glowSoft:'rgba(104,145,79,.11)',border:'rgba(145,180,119,.30)',bgTop:'#172015',bg:'#10170f',bgBottom:'#0b100a',topbar:'rgba(13,22,13,.94)'},
+        violet:{season:'Adviento y Cuaresma',accent:'#b8a0dc',deep:'#8466b2',buttonText:'#21172d',glow:'rgba(133,100,181,.23)',glowSoft:'rgba(133,100,181,.12)',border:'rgba(177,148,218,.30)',bgTop:'#21182a',bg:'#171020',bgBottom:'#100b17',topbar:'rgba(24,15,32,.95)'},
+        white:{season:'Navidad y Pascua',accent:'#f0dfbd',deep:'#c5a36b',buttonText:'#2a2114',glow:'rgba(218,194,151,.22)',glowSoft:'rgba(218,194,151,.11)',border:'rgba(231,211,174,.32)',bgTop:'#211b13',bg:'#17130e',bgBottom:'#100d09',topbar:'rgba(28,22,15,.95)'},
+        red:{season:'Celebración en rojo',accent:'#e28d80',deep:'#a94e43',buttonText:'#2b100d',glow:'rgba(184,74,61,.24)',glowSoft:'rgba(184,74,61,.12)',border:'rgba(222,126,112,.32)',bgTop:'#271613',bg:'#1b100e',bgBottom:'#110908',topbar:'rgba(35,15,13,.96)'}
+      };
+
+      function normalizeLiturgicalColor(color, season){
+        const c=String(color||'').toLowerCase();
+        if(c.includes('red')||c.includes('rojo')) return 'red';
+        if(c.includes('violet')||c.includes('purple')||c.includes('morado')||c.includes('violeta')) return 'violet';
+        if(c.includes('white')||c.includes('blanco')) return 'white';
+        if(c.includes('green')||c.includes('verde')) return 'green';
+        const s=String(season||'').toLowerCase();
+        if(s.includes('advent')||s.includes('adviento')||s.includes('lent')||s.includes('cuaresma')) return 'violet';
+        if(s.includes('christmas')||s.includes('navidad')||s.includes('easter')||s.includes('pascua')) return 'white';
+        return 'green';
+      }
+
+      function applyLiturgicalTheme(color, seasonName){
+        const normalized=normalizeLiturgicalColor(color,seasonName);
+        const palette=liturgicalPalettes[normalized]||liturgicalPalettes.green;
+        const root=document.documentElement;
+        document.body.dataset.liturgicalColor=normalized;
+        root.style.setProperty('--season-accent',palette.accent);
+        root.style.setProperty('--season-accent-deep',palette.deep);
+        root.style.setProperty('--season-button-text',palette.buttonText);
+        root.style.setProperty('--season-glow',palette.glow);
+        root.style.setProperty('--season-glow-soft',palette.glowSoft);
+        root.style.setProperty('--season-border',palette.border);
+        root.style.setProperty('--season-bg-top',palette.bgTop);
+        root.style.setProperty('--season-bg',palette.bg);
+        root.style.setProperty('--season-bg-bottom',palette.bgBottom);
+        root.style.setProperty('--season-topbar',palette.topbar);
+        if(themeLabel) themeLabel.textContent=seasonName||palette.season;
+        if(themeDot) themeDot.style.background=palette.accent;
+        if(themeChip) themeChip.style.borderColor=palette.border;
+        if(floatTop){floatTop.style.background=`linear-gradient(135deg,${palette.accent},${palette.deep})`;floatTop.style.color=palette.buttonText;}
+      }
+
+      function getLimaDateKey(){
+        const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+        const values={};
+        parts.forEach(part=>{if(part.type!=='literal') values[part.type]=part.value;});
+        return `${values.year}-${values.month}-${values.day}`;
+      }
+
+      function dateFromKey(dateKey){
+        const [year,month,day]=dateKey.split('-').map(Number);
+        return new Date(year,month-1,day,12,0,0,0);
+      }
+
+      function usccbDailyUrl(dateKey){
+        const [year,month,day]=dateKey.split('-');
+        const yymmdd=`${month}${day}${year.slice(-2)}`;
+        return `https://bible.usccb.org/es/bible/lecturas/${yymmdd}.cfm`;
+      }
+
+      function liturgicalDayUrl(dateKey){
+        const [year,month,day]=dateKey.split('-');
+        return `https://liturcal.org/es/${year}/${Number(month)}/${Number(day)}/`;
+      }
+
+      function normalizeReferenceText(value){
+        return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+      }
+
+      function isGospelReference(reference){
+        const value=normalizeReferenceText(reference).replace(/[–—]/g,'-');
+        return /^(?:(?:santo\s+)?evangelio(?:\s+segun)?(?:\s+san)?\s*)?(?:(?:san\s+)?(?:mateo|marcos|lucas|juan)\b|(?:mt|mc|lc|jn)\.?(?=\s|$))/.test(value);
+      }
+
+      function extractGospelReference(dayData){
+        if(!dayData) return '';
+        const matches=[];
+        const readings=Array.isArray(dayData.readings) ? dayData.readings : [];
+        readings.forEach(item=>{
+          if(item && Array.isArray(item.references)){
+            item.references.forEach(ref=>{
+              if(typeof ref==='string' && isGospelReference(ref)) matches.push(ref.trim());
+            });
+          }
+        });
+        // Solo se acepta una referencia de Mateo, Marcos, Lucas o Juan; no se confunde con la primera lectura o el salmo.
+        return matches.length ? matches[matches.length-1] : '';
+      }
+
+      function findDayInYearData(payload,dateKey){
+        if(!payload) return null;
+        if(payload.date===dateKey && Array.isArray(payload.readings)) return payload;
+        if(Array.isArray(payload)) return payload.find(item=>item && item.date===dateKey) || null;
+        if(typeof payload==='object'){
+          const possibleCollections=[payload.days,payload.entries,payload.calendar,payload.data];
+          for(const collection of possibleCollections){
+            if(Array.isArray(collection)){
+              const found=collection.find(item=>item && item.date===dateKey);
+              if(found) return found;
+            }else if(collection && typeof collection==='object'){
+              if(collection[dateKey]) return collection[dateKey];
+              const found=Object.values(collection).find(item=>item && item.date===dateKey);
+              if(found) return found;
+            }
+          }
+          if(payload[dateKey]) return payload[dateKey];
+        }
+        return null;
+      }
+
+      async function fetchJsonWithTimeout(url){
+        const controller=new AbortController();
+        const timeoutId=setTimeout(()=>controller.abort(),10000);
+        try{
+          const response=await fetch(url,{method:'GET',headers:{'Accept':'application/json'},signal:controller.signal,cache:'no-store'});
+          if(!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        }finally{clearTimeout(timeoutId);}
+      }
+
+      async function fetchDailyCalendarData(dateKey){
+        const dailyUrl=`https://liturcal.org/api/v1/es/days/${dateKey}.json`;
+        try{
+          const daily=await fetchJsonWithTimeout(dailyUrl);
+          if(daily && daily.date===dateKey && extractGospelReference(daily)) return daily;
+        }catch(_dailyError){ /* Se intenta el archivo anual como segunda vía. */ }
+
+        const year=dateKey.slice(0,4);
+        const annualUrl=`https://liturcal.org/api/v1/es/${year}.json`;
+        try{
+          const annual=await fetchJsonWithTimeout(annualUrl);
+          const entry=findDayInYearData(annual,dateKey);
+          if(entry && extractGospelReference(entry)) return entry;
+        }catch(_annualError){ /* Se mostrará el enlace oficial de lecturas si ambas consultas fallan. */ }
+        return null;
+      }
+
+      const knownDailyFallbacks={
+        '2026-12-24':{
+          reference:'Lucas 1, 67-79',
+          season:'Jueves de la cuarta semana de Adviento',
+          status:'Evangelio según san Lucas. La lectura narra el cántico de Zacarías y anuncia la visita del Señor, que guía nuestros pasos por el camino de la paz.'
+        }
+      };
+
+      let lastDailyDateKey='';
+      let lastDailyAttemptAt=0;
+      let lastDailyLoaded=false;
+
+      async function refreshDailyLiturgicalInfo(){
+        const dateKey=getLimaDateKey();
+        const nowMs=Date.now();
+        if(dateKey===lastDailyDateKey && (lastDailyLoaded || nowMs-lastDailyAttemptAt<180000)) return;
+
+        lastDailyDateKey=dateKey;
+        lastDailyAttemptAt=nowMs;
+        lastDailyLoaded=false;
+
+        const today=dateFromKey(dateKey);
+        const fallback=liturgicalSeason(today);
+        const knownFallback=knownDailyFallbacks[dateKey];
+
+        applyLiturgicalTheme(fallback.color,fallback.season);
+        if(gospelDateEl){
+          gospelDateEl.textContent=new Intl.DateTimeFormat('es-PE',{
+            timeZone:'America/Lima',weekday:'long',day:'numeric',month:'long',year:'numeric'
+          }).format(new Date());
+        }
+        if(gospelSeasonEl) gospelSeasonEl.textContent=`Tiempo litúrgico: ${fallback.season}.`;
+        if(gospelReferenceEl) gospelReferenceEl.textContent=knownFallback ? `Evangelio: ${knownFallback.reference}` : 'Buscando la cita bíblica de hoy…';
+        if(gospelStatusEl) gospelStatusEl.textContent=knownFallback ? knownFallback.status : 'Consultando el calendario litúrgico del día. La referencia aparecerá aquí.';
+        if(gospelSourceLink) gospelSourceLink.href=usccbDailyUrl(dateKey);
+        if(liturgicalSourceLink) liturgicalSourceLink.href=liturgicalDayUrl(dateKey);
+        if(lectioReferenceEl) lectioReferenceEl.textContent=knownFallback ? `Evangelio del día: ${knownFallback.reference}` : 'Evangelio del día: consultando…';
+
+        const cacheKey=`smp-liturgical-day-${dateKey}`;
+        let dayData=null;
+        try{
+          const cached=localStorage.getItem(cacheKey);
+          if(cached){
+            const parsed=JSON.parse(cached);
+            if(parsed && parsed.date===dateKey && extractGospelReference(parsed)) dayData=parsed;
+            else localStorage.removeItem(cacheKey);
+          }
+        }catch(_cacheError){ /* La página sigue funcionando sin almacenamiento local. */ }
+
+        if(!dayData) dayData=await fetchDailyCalendarData(dateKey);
+
+        if(dayData && dayData.date===dateKey){
+          const reference=extractGospelReference(dayData);
+          if(reference){
+            lastDailyLoaded=true;
+            try{localStorage.setItem(cacheKey,JSON.stringify(dayData));}catch(_storageError){ /* La lectura permanece visible aunque no haya caché. */ }
+            const color=(dayData.colors&&dayData.colors[0])||fallback.color;
+            const season=dayData.seasonLabel||fallback.season;
+            applyLiturgicalTheme(color,season);
+            if(gospelSeasonEl){
+              const colorName=dayData.colorNames&&dayData.colorNames[0] ? ` · Color litúrgico: ${dayData.colorNames[0]}` : '';
+              gospelSeasonEl.textContent=`${dayData.longDate || dayData.name || ''} · ${season}${colorName}.`;
+            }
+            if(gospelReferenceEl) gospelReferenceEl.textContent=`Evangelio: ${reference}`;
+            if(gospelStatusEl) gospelStatusEl.textContent='Esta es la referencia del Evangelio según el calendario del día. Abre la lectura completa para leer el texto bíblico y después realiza la Lectio Divina.';
+            if(gospelSourceLink) gospelSourceLink.href=dayData.readingsUrl || usccbDailyUrl(dateKey);
+            if(liturgicalSourceLink) liturgicalSourceLink.href=dayData.url ? new URL(dayData.url,'https://liturcal.org').href : liturgicalDayUrl(dateKey);
+            if(lectioReferenceEl) lectioReferenceEl.textContent=`Evangelio del día: ${reference}`;
+            return;
+          }
+        }
+
+        // Fallback visible y fechado: nunca se presenta una cita antigua como si fuera la de hoy.
+        if(knownFallback){
+          if(gospelReferenceEl) gospelReferenceEl.textContent=`Evangelio: ${knownFallback.reference}`;
+          if(gospelStatusEl) gospelStatusEl.textContent=knownFallback.status;
+          if(gospelSeasonEl) gospelSeasonEl.textContent=`${knownFallback.season} · referencia de respaldo para esta fecha.`;
+          if(lectioReferenceEl) lectioReferenceEl.textContent=`Evangelio del día: ${knownFallback.reference}`;
+        }else{
+          if(gospelReferenceEl) gospelReferenceEl.textContent='La cita del Evangelio no pudo recuperarse en este momento.';
+          if(gospelStatusEl) gospelStatusEl.textContent='La página volverá a intentarlo automáticamente. Mientras tanto, abre las lecturas oficiales del día con el botón «Leer el Evangelio completo». ';
+          if(lectioReferenceEl) lectioReferenceEl.textContent='Abre el Evangelio del día con el botón de lecturas completas y usa esa cita para comenzar tu Lectio Divina.';
+        }
+        if(gospelSourceLink) gospelSourceLink.href=usccbDailyUrl(dateKey);
+        if(liturgicalSourceLink) liturgicalSourceLink.href=liturgicalDayUrl(dateKey);
+      }
+
+      refreshDailyLiturgicalInfo();
+      // Comprueba el cambio de fecha en Lima y reintenta periódicamente si la fuente no respondió.
+      setInterval(refreshDailyLiturgicalInfo,60000);
+
+      function eventCatalog(y){
+        const hw=holyWeek(y), ad=firstSundayOfAdvent(y), bap=baptismOfLord(y);
+        const fixed=[
+          {date:new Date(y,0,1), title:'Santa María Madre de Dios', icon:'👑', color:'white'},
+          {date:bap, title:'Bautismo del Señor', icon:'🕊️', color:'white'},
+          {date:new Date(y,1,2), title:'Presentación del Señor', icon:'✨', color:'white'},
+          {date:new Date(y,2,19), title:'San José', icon:'🛠️', color:'white'},
+          {date:new Date(y,2,25), title:'Anunciación del Señor', icon:'🌸', color:'white'},
+          {date:new Date(y,4,1), title:'San José Obrero', icon:'🛠️', color:'white'},
+          {date:new Date(y,5,29), title:'San Pedro y San Pablo', icon:'🔴', color:'red'},
+          {date:new Date(y,6,15), title:'Aniversario parroquial', icon:'🎂', color:'gold'},
+          {date:new Date(y,6,19), title:'Kermes parroquial', icon:'🎉', color:'gold'},
+          {date:new Date(y,7,15), title:'Asunción de la Virgen María', icon:'👑', color:'white'},
+          {date:new Date(y,10,1), title:'Todos los Santos', icon:'✨', color:'white'},
+          {date:new Date(y,10,2), title:'Fieles Difuntos', icon:'🕯️', color:'violet'},
+          {date:new Date(y,10,3), title:'Día de San Martín de Porres', icon:'⛪', color:'gold'},
+          {date:new Date(y,11,8), title:'Inmaculada Concepción', icon:'🌼', color:'white'},
+          {date:new Date(y,11,25), title:'Navidad del Señor', icon:'🎄', color:'white'}
+        ];
+        const movable=[
+          {date:hw.ash, title:'Miércoles de Ceniza', icon:'✝', color:'violet'},
+          {date:hw.palm, title:'Domingo de Ramos', icon:'🌿', color:'red'},
+          {date:hw.thu, title:'Jueves Santo', icon:'⛪', color:'white'},
+          {date:hw.fri, title:'Viernes Santo', icon:'✝', color:'red'},
+          {date:hw.sat, title:'Sábado Santo', icon:'🕯️', color:'violet'},
+          {date:hw.easter, title:'Domingo de Pascua', icon:'✨', color:'white'},
+          {date:addDays(hw.easter,7), title:'Divina Misericordia', icon:'🤍', color:'white'},
+          {date:hw.pent, title:'Pentecostés', icon:'🕊️', color:'red'},
+          {date:hw.trinity, title:'Santísima Trinidad', icon:'✝', color:'white'},
+          {date:hw.corpus, title:'Corpus Christi', icon:'👑', color:'white'},
+          {date:hw.sacred, title:'Sagrado Corazón de Jesús', icon:'❤️', color:'red'},
+          {date:hw.christ, title:'Cristo Rey del Universo', icon:'👑', color:'white'},
+          {date:ad, title:'Primer Domingo de Adviento', icon:'🕯️', color:'violet'}
+        ];
+        return [...fixed, ...movable].filter(e=>e.date.getFullYear()===y).map(e=>({...e, key:`${e.date.getMonth()}-${e.date.getDate()}`}));
+      }
+
+      let viewDate=new Date();
+      const weekdays=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+      function renderCalendar(date){
+        if(!calendarEl||!monthNameEl) return;
+        const y=date.getFullYear(), m=date.getMonth(), events=eventCatalog(y);
+        monthNameEl.textContent=date.toLocaleDateString('es-PE',{month:'long', year:'numeric'});
+        calendarEl.innerHTML='';
+        weekdays.forEach(d=>{ const el=document.createElement('div'); el.className='dow'; el.textContent=d; calendarEl.appendChild(el); });
+        const startDay=new Date(y,m,1).getDay(), daysInMonth=new Date(y,m+1,0).getDate(), prevDays=new Date(y,m,0).getDate(), today=new Date();
+        for(let i=0;i<42;i++){
+          const cell=document.createElement('div'); cell.className='day'; let dayNum, muted=false;
+          if(i<startDay){ dayNum=prevDays-startDay+1+i; muted=true; }
+          else if(i>=startDay+daysInMonth){ dayNum=i-(startDay+daysInMonth)+1; muted=true; }
+          else { dayNum=i-startDay+1; if(dayNum===today.getDate() && m===today.getMonth() && y===today.getFullYear()) cell.classList.add('today'); }
+          cell.innerHTML=`<div class="num">${dayNum}</div>`;
+          if(!muted){
+            const current=new Date(y,m,dayNum), season=liturgicalSeason(current), b=document.createElement('span');
+            b.className=`badge ${season.color}`; b.textContent=season.season; cell.appendChild(b);
+            if(current.getDay()===0){ const ev=document.createElement('span'); ev.className='badge meeting'; ev.textContent='Reunión 5:00 p. m.'; cell.appendChild(ev); }
+            events.filter(e=>e.key===`${m}-${dayNum}`).forEach(e=>{ const ev=document.createElement('span'); ev.className=`badge ${e.color}`; ev.textContent=`${e.icon} ${e.title}`; cell.appendChild(ev); });
+          } else cell.classList.add('muted');
+          calendarEl.appendChild(cell);
+        }
+        updateNextCelebration(events);
+      }
+      function updateNextCelebration(events){
+        if(!nextCelebration) return;
+        const now=new Date(), todayStart=new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const future=[...events].map(e=>({...e, time:e.date.getTime()})).filter(e=>e.time>=todayStart).sort((a,b)=>a.time-b.time);
+        if(!future.length){ nextCelebration.textContent='No hay celebraciones próximas cargadas para este año.'; return; }
+        const next=future[0], days=Math.max(0, Math.floor((next.time-now.getTime())/86400000));
+        nextCelebration.textContent=`Próxima celebración: ${next.icon} ${next.title} — ${next.date.toLocaleDateString('es-PE',{day:'2-digit', month:'long'})} · faltan ${days} días.`;
+      }
+      renderCalendar(viewDate);
+      if(prevMonth) prevMonth.addEventListener('click', ()=>{ viewDate=new Date(viewDate.getFullYear(), viewDate.getMonth()-1, 1); renderCalendar(viewDate); });
+      if(nextMonth) nextMonth.addEventListener('click', ()=>{ viewDate=new Date(viewDate.getFullYear(), viewDate.getMonth()+1, 1); renderCalendar(viewDate); });
+
+      const tracks=[
+        {name:'La Fila - Hakuna', src:'musica1.mp3'},
+        {name:'Huracán - Hakuna', src:'musica2.mp3'},
+        {name:'Hasta la locura - Banda Huellas', src:'musica3.mp3'},
+        {name:'Para quién soy yo - Hakuna Group', src:'musica4.mp3'}
+      ];
+      function renderTracks(){
+        if(!musicList) return;
+        musicList.innerHTML='';
+        tracks.forEach((t,i)=>{
+          const btn=document.createElement('button');
+          btn.textContent=t.name;
+          btn.addEventListener('click', ()=>{ playTrack(t.src); [...musicList.children].forEach(c=>c.classList.remove('active')); btn.classList.add('active'); });
+          if(i===0) btn.classList.add('active');
+          musicList.appendChild(btn);
+        });
+      }
+
+      let currentTrack = tracks[0].src;
+      let playing = false;
+
+      function updateMusicButtons(){
+        const label = playing ? '⏸ Pausar' : '▶ Reproducir';
+        if (musicPlayPause) musicPlayPause.textContent = label;
+        if (musicToggle) musicToggle.textContent = playing ? '⏸ Música' : '▶ Música';
+        if (musicToggle2) musicToggle2.textContent = playing ? '⏸' : '▶';
+      }
+
+      function playTrack(src){
+        currentTrack = src;
+        audio.src = src;
+        audio.load();
+        audio.play().then(()=>{
+          playing = true;
+          updateMusicButtons();
+        }).catch(()=>{});
+      }
+
+      function stopTrack(){
+        audio.pause();
+        audio.currentTime = 0;
+        playing = false;
+        updateMusicButtons();
+      }
+
+      function togglePlayPause(){
+        if (!audio.src) { playTrack(currentTrack); return; }
+        if (audio.paused) {
+          audio.play().then(()=>{ playing = true; updateMusicButtons(); }).catch(()=>{});
+        } else {
+          audio.pause();
+          playing = false;
+          updateMusicButtons();
+        }
+      }
+
+      renderTracks();
+      // No se inicia audio al cargar la página: el visitante decide cuándo reproducirlo.
+      audio.src = tracks[0].src;
+      audio.load();
+      updateMusicButtons();
+
+      const openMusic=()=>{ if(musicPanel) musicPanel.classList.add('open'); };
+      if(musicToggle) musicToggle.addEventListener('click', ()=>{ openMusic(); togglePlayPause(); });
+      if(musicToggle2) musicToggle2.addEventListener('click', ()=>{ openMusic(); togglePlayPause(); });
+      if(musicPlayPause) musicPlayPause.addEventListener('click', togglePlayPause);
+      if(musicStop) musicStop.addEventListener('click', stopTrack);
+      if(musicClose) musicClose.addEventListener('click', ()=> musicPanel.classList.remove('open'));
+      audio.addEventListener('ended', ()=>{ playing = false; updateMusicButtons(); });
+
+      document.querySelectorAll('.gallery-photo-card').forEach(card=>{
+        const image = card.querySelector('.gallery-photo');
+        if (!image) return;
+        card.addEventListener('click', ()=>{
+          if(!lightbox||!lightboxImg||!image.complete||!image.naturalWidth) return;
+          lightboxImg.src=image.src;
+          lightboxImg.alt=image.alt || 'Fotografía de los Monaguillos';
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden','false');
+        });
+      });
+      function closeLb(){ if(!lightbox) return; lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); }
+      if(closeLightbox) closeLightbox.addEventListener('click', closeLb);
+      if(lightbox) lightbox.addEventListener('click', e=>{ if(e.target===lightbox) closeLb(); });
+      window.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeLb(); if(musicPanel) musicPanel.classList.remove('open'); } });
+    });
+  </script>
+</body>
+</html>
